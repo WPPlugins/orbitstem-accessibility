@@ -1,0 +1,17 @@
+/* Orbitstem Accessibility — editor sidebar. */
+.oa11y-ed-score { display: flex; align-items: center; gap: 12px; font-weight: 600; }
+.oa11y-ed-score__num { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; border: 5px solid #8c8f94; font-size: 18px; }
+.oa11y-ed-score--good .oa11y-ed-score__num { border-color: #0a7d32; color: #0a5c26; }
+.oa11y-ed-score--fair .oa11y-ed-score__num { border-color: #b26900; color: #7a4800; }
+.oa11y-ed-score--poor .oa11y-ed-score__num { border-color: #b32d2e; color: #8a1f20; }
+.oa11y-ed-status { min-height: 1.5em; margin: 8px 0 0; color: #50575e; }
+.oa11y-ed-note { color: #50575e; font-size: 12px; }
+.oa11y-ed-ok { padding: 8px; background: #edfaef; border-left: 4px solid #0a7d32; }
+.oa11y-ed-rule--problem .components-panel__body-title { box-shadow: inset 4px 0 0 #b32d2e; }
+.oa11y-ed-rule--warning .components-panel__body-title { box-shadow: inset 4px 0 0 #b26900; }
+.oa11y-ed-rule--review .components-panel__body-title { box-shadow: inset 4px 0 0 #2271b1; }
+.oa11y-ed-items { margin: 0; padding: 0; list-style: none; }
+.oa11y-ed-item { margin: 0 0 10px; padding: 8px; background: #f6f7f7; border-radius: 4px; }
+.oa11y-ed-detail { margin: 0 0 4px; font-weight: 600; }
+.oa11y-ed-code { display: block; margin-bottom: 6px; white-space: pre-wrap; word-break: break-all; font-size: 11px; max-height: 80px; overflow: auto; background: #fff; }
+.oa11y-ed-fixed { margin: 0 0 6px; color: #0a5c26; font-weight: 600; }

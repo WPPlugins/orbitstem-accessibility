@@ -1,0 +1,63 @@
+/* Orbitstem Accessibility — live check panel. */
+#wpadminbar .oa11y-ab .ab-icon::before { content: "\f483"; top: 2px; }
+#wpadminbar .oa11y-ab-score { display: inline-block; min-width: 22px; padding: 0 6px; margin-left: 4px; border-radius: 10px; font-weight: 600; line-height: 20px; text-align: center; color: #fff; }
+#wpadminbar .oa11y-ab-score--good { background: #0a7d32; }
+#wpadminbar .oa11y-ab-score--fair { background: #8a5300; }
+#wpadminbar .oa11y-ab-score--poor { background: #b32d2e; }
+
+#oa11y-panel { all: initial; position: fixed; z-index: 2147483000; top: var(--wp-admin--admin-bar--height, 32px); right: 0; bottom: 0; width: min(420px, 100vw); overflow-y: auto; background: #fff; color: #1d2327; box-shadow: -4px 0 24px rgba(0,0,0,.25); font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif; box-sizing: border-box; }
+#oa11y-panel[hidden] { display: none; }
+#oa11y-panel *, #oa11y-panel *::before, #oa11y-panel *::after { box-sizing: border-box; font-family: inherit; letter-spacing: normal; text-transform: none; }
+#oa11y-panel:focus { outline: none; }
+#oa11y-panel .oa11y-p-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid #dcdcde; position: sticky; top: 0; background: #fff; z-index: 1; }
+#oa11y-panel h2 { margin: 0; font-size: 17px; font-weight: 600; color: #1d2327; }
+#oa11y-panel .oa11y-p-close { width: 36px; height: 36px; border: 1px solid #8c8f94; border-radius: 4px; background: #fff; color: #1d2327; font-size: 22px; line-height: 1; cursor: pointer; }
+#oa11y-panel button:focus-visible, #oa11y-panel a:focus-visible, #oa11y-panel summary:focus-visible { outline: 3px solid #2271b1; outline-offset: 2px; }
+#oa11y-panel .oa11y-p-status { margin: 10px 16px 0; color: #50575e; }
+#oa11y-panel .oa11y-p-body { padding: 8px 16px 24px; }
+#oa11y-panel .oa11y-p-summary { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; }
+#oa11y-panel .oa11y-ring { flex: 0 0 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 6px solid; font-size: 22px; font-weight: 700; }
+#oa11y-panel .oa11y-ring--good { border-color: #0a7d32; color: #0a5c26; }
+#oa11y-panel .oa11y-ring--fair { border-color: #b26900; color: #7a4800; }
+#oa11y-panel .oa11y-ring--poor { border-color: #b32d2e; color: #8a1f20; }
+#oa11y-panel .oa11y-p-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+#oa11y-panel .oa11y-chip { min-height: 30px; padding: 3px 10px; border: 1px solid #8c8f94; border-radius: 15px; background: #fff; color: #1d2327; font-size: 13px; cursor: pointer; }
+#oa11y-panel .oa11y-chip[aria-pressed="true"] { background: #1d2327; border-color: #1d2327; color: #fff; }
+#oa11y-panel .oa11y-p-note { padding: 8px 10px; background: #fcf9e8; border-left: 4px solid #996800; font-size: 13px; }
+#oa11y-panel .oa11y-p-member { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px 8px; margin: 10px 0; font-size: 14px; }
+#oa11y-panel .oa11y-p-member input { width: 20px; height: 20px; margin: 1px 0 0; flex: none; }
+#oa11y-panel .oa11y-p-member label { flex: 1 1 200px; font-weight: 600; }
+#oa11y-panel .oa11y-p-member .oa11y-p-note { flex: 1 1 100%; margin: 0; }
+#oa11y-panel .oa11y-p-empty { padding: 12px; background: #edfaef; border-left: 4px solid #0a7d32; }
+#oa11y-panel .oa11y-p-list, #oa11y-panel .oa11y-items { list-style: none; margin: 0; padding: 0; }
+#oa11y-panel .oa11y-rule { border: 1px solid #dcdcde; border-radius: 6px; margin: 0 0 8px; }
+#oa11y-panel .oa11y-rule--problem { border-left: 4px solid #b32d2e; }
+#oa11y-panel .oa11y-rule--warning { border-left: 4px solid #b26900; }
+#oa11y-panel .oa11y-rule--review { border-left: 4px solid #2271b1; }
+#oa11y-panel summary { display: flex; gap: 8px; align-items: baseline; padding: 10px 12px; cursor: pointer; list-style: none; }
+#oa11y-panel summary::-webkit-details-marker { display: none; }
+#oa11y-panel summary::before { content: "\25B8"; color: #50575e; }
+#oa11y-panel details[open] > summary::before { content: "\25BE"; }
+#oa11y-panel .oa11y-rule__title { flex: 1; font-weight: 600; }
+#oa11y-panel .oa11y-rule__count { color: #50575e; font-size: 13px; }
+#oa11y-panel .oa11y-badge { flex: 0 0 auto; font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 3px; color: #fff; }
+#oa11y-panel .oa11y-badge--problem { background: #b32d2e; }
+#oa11y-panel .oa11y-badge--warning { background: #8a5300; }
+#oa11y-panel .oa11y-badge--review { background: #2271b1; }
+#oa11y-panel .oa11y-rule__info { padding: 0 12px; font-size: 13px; }
+#oa11y-panel .oa11y-rule__info p { margin: 0 0 8px; }
+#oa11y-panel a { color: #2271b1; text-decoration: underline; }
+#oa11y-panel .oa11y-item { margin: 0 12px 10px; padding: 8px; background: #f6f7f7; border-radius: 4px; }
+#oa11y-panel .oa11y-item__detail { margin: 0 0 6px; font-size: 13px; color: #1d2327; }
+#oa11y-panel .oa11y-item__code { display: block; white-space: pre-wrap; word-break: break-all; font: 12px/1.45 Consolas, Monaco, monospace; color: #1d2327; background: #fff; border: 1px solid #dcdcde; padding: 6px; max-height: 96px; overflow: auto; }
+#oa11y-panel .oa11y-item__actions { display: flex; gap: 6px; margin-top: 6px; }
+#oa11y-panel .oa11y-btn { min-height: 30px; padding: 3px 10px; border: 1px solid #2271b1; border-radius: 3px; background: #2271b1; color: #fff; font-size: 13px; cursor: pointer; }
+#oa11y-panel .oa11y-btn--quiet { background: #fff; color: #2271b1; }
+#oa11y-panel .oa11y-btn[disabled] { opacity: .6; cursor: default; }
+#oa11y-panel .oa11y-p-foot { margin-top: 16px; font-size: 13px; color: #50575e; }
+#oa11y-panel .oa11y-sr, .oa11y-sr { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0,0,0,0) !important; white-space: nowrap !important; border: 0 !important; }
+.oa11y-box { position: absolute; z-index: 2147482999; pointer-events: none; border: 4px solid #b32d2e; border-radius: 4px; box-shadow: 0 0 0 3px #fff, 0 0 0 9999px rgba(0,0,0,.18); }
+.oa11y-box--warning { border-color: #b26900; }
+.oa11y-box--review { border-color: #2271b1; }
+@media (prefers-reduced-motion: no-preference) { .oa11y-box { animation: oa11y-pulse 1s ease-out 2; } }
+@keyframes oa11y-pulse { 50% { border-width: 7px; } }

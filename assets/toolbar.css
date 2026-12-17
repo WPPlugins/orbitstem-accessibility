@@ -1,0 +1,58 @@
+/* Orbitstem Accessibility — visitor toolbar and the preferences it applies. */
+#oa11y-toolbar { --oa11y-tb: #1d4ed8; --oa11y-tb-ink: #fff; position: fixed; z-index: 2147482000; bottom: 20px; font: 16px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color: #111; letter-spacing: normal; word-spacing: normal; text-transform: none; zoom: 1; }
+#oa11y-toolbar[hidden] { display: none; }
+#oa11y-toolbar.oa11y-tb--right { right: 20px; }
+#oa11y-toolbar.oa11y-tb--left { left: 20px; }
+#oa11y-toolbar *, #oa11y-toolbar *::before, #oa11y-toolbar *::after { box-sizing: border-box; font-family: inherit; line-height: 1.4; letter-spacing: normal; word-spacing: normal; }
+#oa11y-toolbar .oa11y-tb__sr { position: absolute !important; width: 1px !important; height: 1px !important; margin: -1px !important; padding: 0 !important; overflow: hidden !important; clip: rect(0,0,0,0) !important; white-space: nowrap !important; border: 0 !important; }
+#oa11y-toolbar .oa11y-tb__toggle { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; padding: 0; border: 3px solid #fff; border-radius: 50%; background: var(--oa11y-tb); color: var(--oa11y-tb-ink); box-shadow: 0 2px 10px rgba(0,0,0,.35); cursor: pointer; }
+#oa11y-toolbar button:focus-visible, #oa11y-toolbar a:focus-visible { outline: 3px solid #111 !important; outline-offset: 2px !important; box-shadow: 0 0 0 6px #fff !important; }
+#oa11y-toolbar .oa11y-tb__panel { position: absolute; bottom: 68px; width: min(340px, calc(100vw - 40px)); max-height: calc(100vh - 110px); overflow-y: auto; padding: 16px; background: #fff; color: #111; border: 2px solid #111; border-radius: 10px; box-shadow: 0 8px 30px rgba(0,0,0,.3); }
+#oa11y-toolbar.oa11y-tb--right .oa11y-tb__panel { right: 0; }
+#oa11y-toolbar.oa11y-tb--left .oa11y-tb__panel { left: 0; }
+#oa11y-toolbar .oa11y-tb__panel[hidden] { display: none; }
+#oa11y-toolbar .oa11y-tb__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+#oa11y-toolbar .oa11y-tb__title { margin: 0; padding: 0; font-size: 18px; font-weight: 700; color: #111; background: none; border: 0; }
+#oa11y-toolbar .oa11y-tb__close { width: 40px; height: 40px; border: 1px solid #555; border-radius: 6px; background: #fff; color: #111; font-size: 24px; cursor: pointer; }
+#oa11y-toolbar .oa11y-tb__note { margin: 8px 0 12px; font-size: 14px; color: #333; }
+#oa11y-toolbar .oa11y-tb__size { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 0 12px; border-bottom: 1px solid #ddd; margin-bottom: 8px; }
+#oa11y-toolbar .oa11y-tb__label { font-weight: 600; font-size: 15px; }
+#oa11y-toolbar .oa11y-tb__stepper { display: flex; align-items: center; gap: 6px; }
+#oa11y-toolbar .oa11y-tb__step { min-width: 44px; height: 44px; border: 2px solid #111; border-radius: 6px; background: #fff; color: #111; font-weight: 700; font-size: 16px; cursor: pointer; }
+#oa11y-toolbar .oa11y-tb__step[disabled] { opacity: .45; cursor: default; }
+#oa11y-toolbar .oa11y-tb__value { min-width: 52px; text-align: center; font-weight: 600; }
+#oa11y-toolbar .oa11y-tb__list { list-style: none; margin: 0; padding: 0; }
+#oa11y-toolbar .oa11y-tb__list li { margin: 0; padding: 0; list-style: none; }
+#oa11y-toolbar .oa11y-tb__list li::before, #oa11y-toolbar .oa11y-tb__list li::marker { content: none; }
+#oa11y-toolbar .oa11y-tb__opt { display: flex; width: 100%; min-height: 44px; align-items: center; justify-content: space-between; gap: 10px; margin: 0; padding: 8px 4px; border: 0; border-bottom: 1px solid #eee; background: #fff; color: #111; font-size: 15px; text-align: left; cursor: pointer; }
+#oa11y-toolbar .oa11y-tb__switch { position: relative; flex: 0 0 44px; height: 24px; border: 2px solid #555; border-radius: 12px; background: #fff; }
+#oa11y-toolbar .oa11y-tb__switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #555; }
+#oa11y-toolbar .oa11y-tb__opt[aria-pressed="true"] .oa11y-tb__switch { background: var(--oa11y-tb); border-color: var(--oa11y-tb); }
+#oa11y-toolbar .oa11y-tb__opt[aria-pressed="true"] .oa11y-tb__switch::after { left: 22px; background: var(--oa11y-tb-ink); }
+#oa11y-toolbar .oa11y-tb__foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; }
+#oa11y-toolbar .oa11y-tb__reset { min-height: 40px; padding: 6px 14px; border: 2px solid #111; border-radius: 6px; background: #fff; color: #111; font-weight: 600; cursor: pointer; }
+#oa11y-toolbar .oa11y-tb__link { color: #0645ad; text-decoration: underline; font-size: 14px; }
+.oa11y-guide { position: fixed; left: 0; right: 0; top: 50%; height: 12px; z-index: 2147481999; pointer-events: none; background: rgba(255, 213, 0, .35); border-top: 2px solid #111; border-bottom: 2px solid #111; }
+.oa11y-guide[hidden] { display: none; }
+
+/* Preferences (classes on <html>) */
+/* Text size: the script uses a larger root font size when the theme's text follows it (oa11y-t-rem); otherwise zoom. */
+html.oa11y-t-size-1:not(.oa11y-t-rem) body > *:not(#oa11y-toolbar):not(#wpadminbar) { zoom: 1.15; }
+html.oa11y-t-size-2:not(.oa11y-t-rem) body > *:not(#oa11y-toolbar):not(#wpadminbar) { zoom: 1.3; }
+html.oa11y-t-size-3:not(.oa11y-t-rem) body > *:not(#oa11y-toolbar):not(#wpadminbar) { zoom: 1.5; }
+html.oa11y-t-size-4:not(.oa11y-t-rem) body > *:not(#oa11y-toolbar):not(#wpadminbar) { zoom: 1.75; }
+/* WCAG 1.4.12 text spacing values. */
+html.oa11y-t-spacing body *:not(#oa11y-toolbar):not(#oa11y-toolbar *) { line-height: 1.5 !important; letter-spacing: .12em !important; word-spacing: .16em !important; }
+html.oa11y-t-spacing body p:not(#oa11y-toolbar *) { margin-bottom: 2em !important; }
+html.oa11y-t-font body *:not(#oa11y-toolbar *):not(i):not(.dashicons):not([class*="icon"]):not([class*="fa-"]):not([class^="fa"]):not(code):not(pre) { font-family: Verdana, Tahoma, "Atkinson Hyperlegible", "Trebuchet MS", Arial, sans-serif !important; }
+html.oa11y-t-contrast body, html.oa11y-t-contrast body *:not(#oa11y-toolbar):not(#oa11y-toolbar *):not(img):not(video):not(svg):not(svg *):not(.oa11y-guide) { background-color: #000 !important; color: #fff !important; border-color: #fff !important; text-shadow: none !important; box-shadow: none !important; }
+html.oa11y-t-contrast body a:not(#oa11y-toolbar *), html.oa11y-t-contrast body a:not(#oa11y-toolbar *) * { color: #ffeb3b !important; text-decoration: underline !important; }
+html.oa11y-t-contrast body button:not(#oa11y-toolbar *), html.oa11y-t-contrast body input:not(#oa11y-toolbar *), html.oa11y-t-contrast body select, html.oa11y-t-contrast body textarea { border: 2px solid #fff !important; }
+html.oa11y-t-links body a:not(#oa11y-toolbar *) { text-decoration: underline !important; text-decoration-thickness: 2px !important; text-underline-offset: .15em !important; background-color: #ffeb3b !important; color: #000 !important; outline: 1px solid #000; }
+html.oa11y-t-links body a:not(#oa11y-toolbar *) * { color: #000 !important; }
+html.oa11y-t-motion *, html.oa11y-t-motion *::before, html.oa11y-t-motion *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+html.oa11y-t-focus *:focus { outline: 4px solid #ffbf00 !important; outline-offset: 2px !important; box-shadow: 0 0 0 8px #000 !important; }
+html.oa11y-t-cursor, html.oa11y-t-cursor * { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 24 24'%3E%3Cpath d='M4 2l14 11-6.2.9 3.6 7.2-2.6 1.3-3.6-7.2L4 19z' fill='%23000' stroke='%23fff' stroke-width='1.2'/%3E%3C/svg%3E") 6 3, auto !important; }
+html.oa11y-t-cursor a, html.oa11y-t-cursor a *, html.oa11y-t-cursor button, html.oa11y-t-cursor button * { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 24 24'%3E%3Cpath d='M9 2.5a1.5 1.5 0 0 1 3 0V10l1-.2a1.5 1.5 0 0 1 2.9.4l1-.1a1.5 1.5 0 0 1 2.6 1.1V16c0 3.5-2.5 6-6 6h-1.6c-2 0-3.4-.8-4.6-2.4L3 14.6a1.6 1.6 0 0 1 2.5-2L9 15.5z' fill='%23000' stroke='%23fff' stroke-width='1.1'/%3E%3C/svg%3E") 16 4, pointer !important; }
+@media (prefers-reduced-motion: no-preference) { #oa11y-toolbar .oa11y-tb__switch::after { transition: left .15s ease; } }
+@media print { #oa11y-toolbar, .oa11y-guide { display: none !important; } }
